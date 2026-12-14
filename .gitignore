@@ -1,0 +1,13 @@
+# Dependencias de Node: se reinstalan con npm install
+node_modules/
+
+# Resultados de compilación
+dist/
+bin/
+
+# Reportes de cobertura
+coverage/
+*.out
+
+# Variables de entorno locales
+.env
