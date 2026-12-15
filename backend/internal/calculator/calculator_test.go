@@ -23,7 +23,6 @@ func TestCalculate(t *testing.T) {
 		{name: "división exacta", op: calculator.Divide, a: "10", b: "4", want: "2.5"},
 		{name: "división por cero", op: calculator.Divide, a: "10", b: "0", wantErr: calculator.ErrDivisionByZero},
 		{name: "operación desconocida", op: "modulo", a: "1", b: "2", wantErr: calculator.ErrUnknownOperation},
-		
 	}
 
 	for _, tt := range tests {

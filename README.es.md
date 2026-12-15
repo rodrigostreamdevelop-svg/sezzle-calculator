@@ -2,8 +2,8 @@
 
 > [Read in English](README.md)
 
-Una calculadora full-stack: un frontend en React + TypeScript que se comunica con una API
-REST en Go. El backend es la única fuente de verdad para cada cálculo y usa aritmética
+Una calculadora full-stack: un frontend en **React + TypeScript** que se comunica con una API
+REST en **Go**. El backend es la única fuente de verdad para cada cálculo y usa aritmética
 decimal exacta, así que `0.1 + 0.2` da `0.3` y no `0.30000000000000004`.
 
 ## Funcionalidades
@@ -39,7 +39,7 @@ decimal exacta, así que `0.1 + 0.2` da `0.3` y no `0.30000000000000004`.
 
 ## Cómo correrlo en local
 
-Levanta el backend y el frontend en dos terminales.
+Levanta el backend y el frontend en **dos terminales**.
 
 **1. Backend** (corre en http://localhost:8080):
 
@@ -100,25 +100,26 @@ lógica.
 
 **Petición**
 
-json
+```json
 { "operation": "divide", "a": "10", "b": "4" }
 ```
 
-- operation: una de `add`, `subtract`, `multiply`, `divide`
-- a, b: números enviados como texto, para no perder precisión al leer el JSON
+- `operation`: una de `add`, `subtract`, `multiply`, `divide`
+- `a`, `b`: números **enviados como texto**, para no perder precisión al leer el JSON
 
 **Éxito — `200 OK`**
 
-json
+```json
 { "result": "2.5" }
+```
 
 **Error — `400 Bad Request`**
 
-json
+```json
 { "error": "division by zero is not allowed" }
+```
 
-
-| Situación                           | Status | error                            |
+| Situación                           | Status | `error`                             |
 | ----------------------------------- | ------ | ----------------------------------- |
 | División por cero                   | 400    | `division by zero is not allowed`   |
 | Operación desconocida               | 400    | `unknown operation "modulo"`        |
@@ -129,7 +130,7 @@ json
 
 ### Ejemplos con curl
 
-bash
+```bash
 # 10 / 4 = 2.5
 curl -X POST http://localhost:8080/api/v1/calculate \
   -H "Content-Type: application/json" \
@@ -144,8 +145,9 @@ curl -X POST http://localhost:8080/api/v1/calculate \
 curl -X POST http://localhost:8080/api/v1/calculate \
   -H "Content-Type: application/json" \
   -d '{"operation":"divide","a":"10","b":"0"}'
+```
 
-> Windows PowerShell: PowerShell altera las comillas dentro de `-d`. Lo más simple es
+> **Windows PowerShell:** PowerShell altera las comillas dentro de `-d`. Lo más simple es
 > guardar el JSON en un archivo y enviarlo con `curl.exe ... -d "@body.json"`.
 
 ## Decisiones de diseño
@@ -196,26 +198,11 @@ tests sobreviven a cambios visuales.
 
 ## Cómo usé la IA
 
-Construí este proyecto con Claude como compañero de programación y tutor. Quería entender cada
-decisión, no solo obtener código que funcione, así que pedí explicaciones en cada paso y tomé
-yo las decisiones clave. Escribí a mano la lógica central de cálculo (`internal/calculator`);
-para el resto, la IA generó cada parte, me la explicó, y yo la revisé, la ejecuté y la commiteé
-paso a paso. El historial de commits refleja ese orden.
+Construí este proyecto con Claude (Anthropic) como compañero de programación y tutor, tal como
+lo permite la prueba. Mi objetivo era entender cada decisión, no solo obtener código que
+funcione. La IA propuso opciones y las explicó; yo tomé las decisiones clave, ejecuté cada
+comando, test y commit, y cuestioné todo lo que no entendía. Escribí la lógica central
+(`internal/calculator`) a partir de un esqueleto con pistas; cuando me trabé pedí la solución y
+luego la expliqué con mis palabras.
 
-Prompts principales (resumidos):
-
-1. "Ayúdame a diseñar una calculadora con frontend en React + TypeScript y backend REST en Go.
-   Quiero aprender: explícame cada paso y el porqué." → arquitectura en capas, un endpoint,
-   backend como fuente de verdad.
-2. "Usemos una librería decimal." → `shopspring/decimal`, números como texto en el JSON.
-3. "Guíame mientras escribo la función `Calculate`." → la escribí con un esqueleto y pistas;
-   pedí explicación cuando me trabé.
-4. "Escribe tests table-driven para la calculadora."
-5. "Crea la capa HTTP solo con `net/http`, errores en JSON y tests."
-6. "No quiero Docker a menos que sea realmente necesario." → descartado.
-7. "Conecta el frontend con la API." → proxy de Vite y cliente tipado.
-8. "Crea un hook `useCalculator` y validaciones separadas de los componentes."
-9. "Quiero una interfaz que no se sienta hecha por IA, con librerías que usan diseñadores,
-   como Lucide."
-10. "Agrega tests del frontend con cobertura." → Vitest + Testing Library.
-11. "Escribe el README."
+El registro completo de prompts, decisiones y correcciones está en **[PROMPTS.md](PROMPTS.md)** (en inglés).

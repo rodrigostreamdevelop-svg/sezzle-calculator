@@ -194,25 +194,10 @@ which queries the UI by labels and roles the way a user would, so tests survive 
 
 ## How I used AI
 
-I built this project with Claude as a pair programmer and tutor. I wanted to understand every
-decision, not just get working code, so I asked for explanations at each step and made the
-key decisions myself. I wrote the core calculation logic (`internal/calculator`) by hand; for
-the rest, the AI generated each part, explained it, and I reviewed, ran and committed it step
-by step. The commit history reflects that order.
+I built this project with Claude (Anthropic) as a pair programmer and tutor, as the assignment
+allows. My goal was to understand every decision, not only to get working code. The AI proposed
+options and explained them; I made the key decisions, ran every command, test and commit myself,
+and questioned anything I did not understand. I typed the core logic (`internal/calculator`)
+from a skeleton with hints; when I got stuck I asked for the solution and then explained it back.
 
-Main prompts (summarized):
-
-1. "Help me design a calculator with a React + TypeScript frontend and a Go REST backend. I want
-   to learn: explain every step and why." → layered architecture, one endpoint, backend as
-   the source of truth.
-2. "Let's use a decimal library." → `shopspring/decimal`, numbers as JSON strings.
-3. "Guide me while I write the `Calculate` function." → I wrote it with a skeleton and hints;
-   asked for an explanation when I got stuck.
-4. "Write table-driven tests for the calculator."
-5. "Create the HTTP layer with only `net/http`, JSON errors and tests."
-6. "I don't want Docker unless it's really necessary." → skipped.
-7. "Connect the frontend to the API." → Vite proxy and a typed API client.
-8. "Create a `useCalculator` hook and validations separate from the components."
-9. "I want a UI that doesn't feel AI-generated, with libraries designers use, like Lucide."
-10. "Add frontend tests with coverage." → Vitest + Testing Library.
-11. "Write the README."
+The full log of prompts, decisions and corrections is in **[PROMPTS.md](PROMPTS.md)**.
