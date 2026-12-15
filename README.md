@@ -1,6 +1,5 @@
 # Sezzle Calculator
 
-> [Leer en español](README.es.md)
 
 A full-stack calculator: a **React + TypeScript** frontend talking to a **Go** REST API.
 The backend is the single source of truth for every calculation and uses exact decimal
