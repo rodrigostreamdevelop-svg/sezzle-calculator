@@ -4,10 +4,6 @@ Consolidated version of the instructions I gave Claude (Anthropic) to build this
 
 ---
 
-I need to build a full-stack calculator as a technical assignment. Act as a senior engineer and
-build it with me step by step, explaining the reason behind every decision so I can understand and
-defend it.
-
 **Stack (required)**
 
 - Frontend: React with TypeScript, created with Vite.
