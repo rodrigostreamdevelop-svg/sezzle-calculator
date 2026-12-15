@@ -28,7 +28,7 @@ describe('<Calculator />', () => {
     expect(screen.getByRole('radio', { name: 'Divide' })).toHaveAttribute('aria-checked', 'true')
   })
 
-  it('valida en el cliente sin llamar al servidor', async () => {
+  it('ignora letras y valida en el cliente sin llamar al servidor', async () => {
     const user = userEvent.setup()
     const fetchMock = mockServer(200, { result: '0' })
     render(<Calculator />)
@@ -37,7 +37,9 @@ describe('<Calculator />', () => {
     await user.type(screen.getByLabelText('Second number'), '2')
     await user.click(screen.getByRole('button', { name: /calculate/i }))
 
-    expect(screen.getByRole('alert')).toHaveTextContent('First number must be a valid number')
+    // Las letras no entran al campo: queda vacío y la validación lo reporta.
+    expect(screen.getByLabelText('First number')).toHaveValue('')
+    expect(screen.getByRole('alert')).toHaveTextContent('First number is required')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
