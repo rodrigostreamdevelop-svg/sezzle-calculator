@@ -200,4 +200,4 @@ options and explained them; I made the key decisions, ran every command, test an
 and questioned anything I did not understand. I typed the core logic (`internal/calculator`)
 from a skeleton with hints; when I got stuck I asked for the solution and then explained it back.
 
-The full log of prompts, decisions and corrections is in **[PROMPTS.md](PROMPTS.md)**.
+The prompt I used is in **[PROMPTS.md](PROMPTS.md)**.

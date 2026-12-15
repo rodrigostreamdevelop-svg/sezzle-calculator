@@ -205,4 +205,4 @@ comando, test y commit, y cuestioné todo lo que no entendía. Escribí la lógi
 (`internal/calculator`) a partir de un esqueleto con pistas; cuando me trabé pedí la solución y
 luego la expliqué con mis palabras.
 
-El registro completo de prompts, decisiones y correcciones está en **[PROMPTS.md](PROMPTS.md)** (en inglés).
+El prompt que usé está en **[PROMPTS.md](PROMPTS.md)** (en inglés).
